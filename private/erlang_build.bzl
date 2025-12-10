@@ -273,7 +273,7 @@ curl -L "{archive_url}" -o {archive_path}
     sha256file = sha256(ctx, downloaded_archive)
 
     # Extract directly to the output directory
-    # The prebuilt archive has an "Install" prefix directory that we need to strip
+    # The prebuilt archive from omnicate/erlang-linux-builds has no prefix directory
     ctx.actions.run_shell(
         inputs = [downloaded_archive, sha256file],
         outputs = [release_dir, version_file],
@@ -287,7 +287,6 @@ if [ -n "{sha256}" ]; then
 fi
 
 tar --extract \\
-    --strip-components=1 \\
     --file "{archive_path}" \\
     --directory "{release_dir}"
 
